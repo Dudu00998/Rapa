@@ -32,23 +32,23 @@ Upload de arquivos: Sistema de upload de imagens
 Estrutura de Arquivos
 text
 rapa/
-├── animal_detalhes.php      # Detalhes completos do animal
-├── animal_mudanca.php       # Edição de dados do animal
-├── buscar_interesses.php    # Consulta de interesses em animais
-├── cadastrar_animal.php     # Cadastro de novos animais
-├── cadastro.php             # Cadastro de usuários
-├── conexao.php              # Configuração de conexão com BD
-├── consulta.php             # Sistema de busca de animais
-├── editar_usuario.php       # Edição de perfil de usuário
-├── excluir_animal.php       # Exclusão de animais
-├── excluir_interesse.php    # Remoção de interesses
-├── funcao.php               # Funções auxiliares
-├── login.php                # Sistema de autenticação
-├── meus_dados.php           # Perfil do usuário
-├── usu_interesse.php        # Registro de interesse em animais
-├── usu_sair.php             # Logout do sistema
-├── verificar_login.php      # Verificação de sessão
-└── animal_fotos/            # Diretório de upload de imagens
+├── animal_detalhes.php      # Detalhes completos do animal \
+├── animal_mudanca.php       # Edição de dados do animal \
+├── buscar_interesses.php    # Consulta de interesses em animais \
+├── cadastrar_animal.php     # Cadastro de novos animais \
+├── cadastro.php             # Cadastro de usuários \
+├── conexao.php              # Configuração de conexão com BD \
+├── consulta.php             # Sistema de busca de animais \
+├── editar_usuario.php       # Edição de perfil de usuário \
+├── excluir_animal.php       # Exclusão de animais \
+├── excluir_interesse.php    # Remoção de interesses \
+├── funcao.php               # Funções auxiliares \
+├── login.php                # Sistema de autenticação \
+├── meus_dados.php           # Perfil do usuário \
+├── usu_interesse.php        # Registro de interesse em animais \
+├── usu_sair.php             # Logout do sistema \
+├── verificar_login.php      # Verificação de sessão \
+└── animal_fotos/            # Diretório de upload de imagens \
 
 Configuração do Ambiente
 Pré-requisitos

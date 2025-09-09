@@ -1,0 +1,128 @@
+/* Ajustes de cores gerais */
+body {
+    background-color: rgb(36, 63, 54);
+    color: white;
+}
+
+h1, h2 {
+    color: #fdfdfd;
+}
+
+#header_adotar {
+    background-color: #00694d;
+}
+
+#retornar a {
+    color: #00ffbb;
+}
+
+#retornar a:hover {
+    text-decoration: underline;
+}
+
+/* Modal com cores claras */
+.modal-content {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Filtros */
+.filtro_sexo, .filtro_fase {
+    background-color: rgb(255, 255, 255);
+    color: #000000;
+}
+
+/* Fundo escurecido do modal */
+#modal {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    z-index: 1050; /* acima do conteúdo */
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.7); /* fundo escuro semi-transparente */
+    backdrop-filter: blur(4px); /* leve desfoque no fundo */
+    overflow-y: auto; /* permite scroll se o conteúdo for maior que a tela */
+}
+
+/* Caixa do conteúdo do modal */
+#modal .modal-content {
+    background-color: rgb(21, 90, 67); /* verde escuro customizado */
+    color: #f0f0f0;
+    border-radius: 12px;
+    padding: 25px 30px;
+    max-width: 480px;
+    margin: 60px auto 60px auto; /* centraliza verticalmente com margem */
+    box-shadow: 0 8px 24px rgba(0,0,0,0.7);
+    position: relative;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Botão fechar (X) */
+#modal .fechar {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+#modal .fechar:hover {
+    color: #fff;
+}
+
+/* Foto do animal no modal */
+.foto_animal_modal img {
+    display: block;
+    max-width: 100%;
+    max-height: 250px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* Titulos */
+#modal h2, #modal h3 {
+    margin-bottom: 18px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Parágrafos com detalhes */
+#modal p {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+/* Botão de Adotar */
+#modal #adotarBtn {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    background-color: #2e7d32; /* verde mais vivo */
+    border: none;
+    color: white;
+    transition: background-color 0.3s ease;
+}
+
+#modal #adotarBtn:hover {
+    background-color: #1b4d20;
+}
+
+/* Scroll interno caso o conteúdo seja muito grande */
+@media (max-height: 600px) {
+    #modal .modal-content {
+        margin: 20px auto;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}

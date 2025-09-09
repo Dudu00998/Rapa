@@ -1,0 +1,75 @@
+body.bg-dark {
+    background-color: rgb(36, 63, 54) !important;
+    color: white !important;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+  }
+  
+  #header_adotar.py-3 {
+    background-color: #45a088 !important;
+    color: white !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  }
+  
+  .btn-success {
+    background-color: rgb(6, 56, 39);
+    border-color: rgb(6, 56, 39);
+    transition: background-color 0.3s ease;
+    font-size: 1.1rem;
+    padding: 10px 30px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  
+  .btn-success:hover,
+  .btn-success:focus {
+    background-color: rgb(9, 73, 52);
+    border-color: rgb(9, 73, 52);
+  }
+  
+  .form-label {
+    font-weight: 600;
+    color: white;
+  }
+  
+  .form-control,
+  .form-select {
+    background-color: rgb(36, 63, 54);
+    border: 1px solid rgb(9, 73, 52);
+    color: white;
+    border-radius: 8px;
+  }
+  
+  .form-control:focus,
+  .form-select:focus {
+    background-color: rgb(36, 63, 54);
+    border-color: rgb(0, 123, 85);
+    color: white;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 85, 0.25);
+  }
+  
+  #drop-area {
+    max-width: 100%;
+    max-height: 320px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;  /* centraliza horizontalmente */
+    align-items: center;      /* centraliza verticalmente */
+    border-radius: 8px;
+    background-color: rgb(6, 56, 39);
+    cursor: pointer;
+    padding: 1rem;
+    position: relative;
+  }
+  
+  #preview {
+    display: block !important;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto; /* centraliza horizontalmente se precisar */
+  }

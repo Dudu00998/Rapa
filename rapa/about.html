@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAPA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css_imagens/rapa_bootstrap.css" />
+  <link rel="shortcut icon" href="css_imagens/images/favicon.png" type="image/x-icon" />
+</head>
+<body class="body-2 text-light">
+  <header role="banner" class="header-rapa py-2">
+    <div class="container-fluid d-flex justify-content-end align-items-center icon-wrapper">
+      <a href="#" id="usu_mensagens" class="icon-div" aria-label="Abrir mensagens de interessados">
+        <img class="icon-img" src="css_imagens/images/caixa_mensagens.png" alt="Ícone de Mensagens" />
+      </a>
+      <a href="usuario.php" class="icon-div" aria-label="Acessar conta do usuário">
+        <img class="icon-img" src="css_imagens/images/conta_imagem.png" alt="Ícone da Conta do Usuário" />
+      </a>
+    </div>
+    <img src="css_imagens/images/favicon.png" alt="Logotipo RAPA" class="favicon-lar img-fluid" role="img" />
+    
+    <nav class="navbar navbar-expand-lg navbar-rapa mt-3 fs-5" role="navigation" aria-label="Menu principal">
+      <div class="container-fluid d-flex"> 
+        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navBarRapa" aria-controls="navBarRapa" aria-expanded="false" aria-label="Abrir menu de navegação">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-center" id="navBarRapa">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link text-light" href="index.php">Início</a></li>
+            <li class="nav-item"><a class="nav-link text-light" href="about.html">O que é RAPA's?</a></li>
+            <li class="nav-item"><a class="nav-link text-light" href="cad_animais.php">Cadastrar Animais</a></li>
+            <li class="nav-item"><a class="nav-link text-light" href="desap_animais.html">Animais Desaparecidos</a></li>
+            <li class="nav-item"><a class="nav-link text-light" href="animais_achados.php">Animais Encontrados</a></li>
+            <li class="nav-item"><a class="nav-link text-light" href="adotar.php">Animais para Adoção</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-5" role="main">
+    <div class="card border-rapa p-4 fs-4 text-center">
+      <h1 class="mb-4 text-center">O que somos?</h1>
+      <p>
+        Bem-vindo ao RAPA!<br>
+        Nosso objetivo é aumentar as chances de animais perdidos reencontrarem seus donos de forma rápida e segura.<br>
+        Disponibilizamos uma interface simples e eficiente para registrar animais desaparecidos ou disponíveis para adoção.<br>
+        Também temos uma seção dedicada aos animais que já foram encontrados com a ajuda da nossa plataforma.<br>
+        Queremos ajudar o maior número possível de tutores na região — e futuramente, em todo o país.<br>
+        Esperamos que aproveite sua visita e consiga reencontrar seu querido amigo!
+      </p>
+    </div>
+  </main>
+  <footer class="bg-success p-3 text-center text-white">
+    Desenvolvido por RAPA&copy; 2025
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $('#linkCadastrarAnimais').on('click', function (event) {
+        event.preventDefault();
+
+        $.ajax({
+          url: 'php/verificar_login.php',
+          method: 'GET',
+          dataType: 'json',
+          success: function (response) {
+            if (response.status === 'nao_logado') {
+              window.location.href = 'login.html';
+            } else {
+              window.location.href = 'cad_animais.html';
+            }
+          },
+          error: function () {
+            alert('Ocorreu um erro ao verificar o login.');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

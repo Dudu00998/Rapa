@@ -1,0 +1,148 @@
+body {
+    background-color: #cbfceb; /* fundo suave padrão */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    padding: 0 10px; /* para responsividade lateral */
+    font-family: Arial, sans-serif;
+    color: rgb(6, 56, 39);
+    line-height: 1.5;
+}
+
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.login-form {
+    background-color: rgb(255, 255, 255);
+    padding: 40px;
+    border-radius: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    /* alinhamento de texto à esquerda para melhor leitura */
+    text-align: left;
+}
+
+.login-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: rgb(6, 56, 39);
+    /* alinhamento à esquerda para facilitar leitura */
+    text-align: left;
+}
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0 15px 0;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    display: block;
+    /* foco visível e acessível */
+    outline-offset: 2px;
+    outline-color: transparent;
+}
+
+.login-form input[type="email"]:focus,
+.login-form input[type="password"]:focus {
+    border-color: rgb(6, 56, 39);
+    outline: 3px solid #8fd0ca;
+}
+
+.login-form input[type="submit"] {
+    background-color: rgb(6, 56, 39);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+.login-form input[type="submit"]:hover,
+.login-form input[type="submit"]:focus {
+    background-color: rgb(4, 44, 30);
+    outline: none;
+}
+
+.login-form a {
+    color: #ffffff;
+    text-decoration: none;
+    background-color: rgb(28, 90, 68);
+    border-radius: 12px;
+    padding: 6px 12px;
+    display: inline-block;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+    font-size: 14px;
+}
+
+.login-form a:hover,
+.login-form a:focus {
+    text-decoration: underline;
+    background-color: rgb(27, 128, 92);
+    color: white;
+    outline: none;
+    box-shadow: 0 0 0 3px #8fd0ca;
+}
+
+/* Foco visível para o botão "Voltar" */
+.btn.voltar {
+    background-color: transparent;
+    color: rgb(6, 56, 39);
+    border: 2px solid rgb(6, 56, 39);
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn.voltar:hover,
+.btn.voltar:focus {
+    background-color: rgb(6, 56, 39);
+    color: white;
+    outline: none;
+    box-shadow: 0 0 0 3px #8fd0ca;
+}
+
+.favicon-large {
+    display: block;
+    width: 100%;
+    max-height: 20vh;
+    object-fit: contain;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.header-top {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    margin-bottom: 1rem;
+}
+
+/* Títulos e textos para leitura fácil */
+h1 {
+    color: rgb(6, 56, 39);
+    margin-bottom: 1rem;
+}
+
+p {
+    color: rgb(6, 56, 39);
+    margin-bottom: 1.5rem;
+}

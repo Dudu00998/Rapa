@@ -1,0 +1,242 @@
+/* Corpo da página com flex vertical para manter footer fixo */
+.body-2 {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #cbfceb;
+  color: white;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Conteúdo principal cresce e empurra o footer para baixo */
+.body-2 main {
+  flex: 1 0 auto;
+}
+
+/* Footer não cresce e fica fixo na base */
+.body-2 footer {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 1rem 0;
+  color: white;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 1000;
+}
+
+/* Cabeçalho */
+.header-rapa {
+  background-color: rgb(11, 165, 114);
+  padding: 10px 0;
+}
+
+.navbar-rapa,
+.modal-header-rapa {
+  background-color: rgb(21, 90, 67);
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+  background-color: rgb(11, 165, 114);
+  color: rgb(0, 0, 0);
+  outline: none;
+  box-shadow: 0 0 0 3px #8fd0ca;
+}
+
+#modal-conteudo,
+.modal-title,
+.form-label {
+  color: white;
+}
+
+#modal-conteudo p a{
+  color: white;
+}
+
+.icon-wrapper {
+  position: fixed;
+  top: 1vh;
+  right: 2vw;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: flex-end;
+  align-items: center;
+  z-index: 1050;
+  max-width: 90vw;
+}
+
+.icon-div {
+  width: 3.5rem;
+  height: 3.5rem;
+  background: white;
+  border: 1px rgb(4, 85, 9) solid;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.icon-img {
+  width: 1.9rem;
+  height: auto;
+}
+
+.favicon-lar {
+  border-radius: 100%;
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100px;
+  height: auto;
+}
+
+.container img {
+  max-width: 100vw;
+  height: auto;
+  max-height: 58vh;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+/* Responsividade */
+@media (max-width: 576px) {
+  .favicon-lar {
+    max-width: 60px;
+  }
+
+  .modal-content {
+    font-size: 0.9rem;
+  }
+
+  .icon-div {
+    width: 32px;
+    height: 32px;
+  }
+
+  .icon-img {
+    width: 20px;
+  }
+}
+
+#interessados-list .list-group-item {
+  word-wrap: break-word;
+}
+
+.login-container {
+  max-width: 400px;
+  width: 100%;
+  margin: auto;
+  padding: 2vh 2vw;
+  box-sizing: border-box;
+}
+
+.modal-backdrop.show {
+  opacity: 0.5;
+}
+
+#modal .modal-content {
+  background-color: rgb(21, 90, 67);
+  color: white;
+  border-radius: 12px;
+  border: #052717 solid 2px;
+}
+
+#modal .modal-header {
+  background-color: rgb(21, 90, 67);
+  border-bottom: 1px solid #146c54;
+}
+
+#modal .modal-title {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+#modal .modal-body {
+  padding: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+#modal .modal-body h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 0.5rem;
+}
+
+#modal .modal-body img {
+  display: block;
+  margin: 0 auto 1rem;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 8px #cbfceb;
+}
+
+#modal .modal-body p {
+  margin-bottom: 0.5rem;
+}
+
+#modal .modal-body p strong {
+  color: #9ae7c3;
+}
+
+#modal .modal-footer {
+  background-color: transparent;
+  border-top: none;
+  justify-content: center;
+  padding: 1rem;
+}
+
+#modal .btn-close {
+  filter: invert(1);
+}
+
+/* Acessibilidade */
+*:focus {
+  outline: 3px solid #FFD700;
+  outline-offset: 2px;
+}
+
+
+/* Global box-sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Containers não ultrapassam a viewport */
+.container,
+.container-fluid {
+  max-width: 100vw;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 768px) {
+  .icon-div {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .navbar-nav {
+    flex-wrap: wrap;
+  }
+}
+
+/* Modal responsivo */
+.modal-dialog {
+  max-width: 90vw;
+  margin: 1.75rem auto;
+}

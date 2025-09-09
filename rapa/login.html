@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAPA - Login</title>
+  <link rel="stylesheet" href="css_imagens/login.css" />
+  <link rel="shortcut icon" href="css_imagens/images/favicon.png" type="image/x-icon" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <main class="login-container" role="main" aria-labelledby="loginTitle">
+    <div class="container my-4 text-center">
+      <img src="css_imagens/images/favicon.png" alt="Logo do site RAPA" class="favicon-large" />
+    </div>
+
+    <form id="loginForm" class="login-form" aria-describedby="loginDesc">
+      <div class="header-top">
+        <a href="index.php" class="btn voltar" aria-label="Voltar para a página inicial">← Voltar</a>
+      </div>
+
+      <h1 id="loginTitle">Login</h1>
+      <p id="loginDesc">Realize o login confirmando seus dados abaixo.</p>
+
+      <label for="usu_email">E-mail</label>
+      <input
+        type="email"
+        id="usu_email"
+        name="usu_email"
+        placeholder="Digite seu e-mail"
+        required
+        aria-required="true"
+        autocomplete="email"
+      />
+
+      <label for="usu_senha">Senha</label>
+      <input
+        type="password"
+        id="usu_senha"
+        name="usu_senha"
+        placeholder="Digite sua senha"
+        required
+        aria-required="true"
+        autocomplete="current-password"
+      />
+
+      <input type="submit" value="Acessar" aria-label="Botão para acessar sua conta" />
+
+      <p class="mt-2">
+        Não possui conta?
+        <a href="registrar_usuario.html">Cadastre-se</a>
+      </p>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const email = document.getElementById("usu_email").value;
+      const senha = document.getElementById("usu_senha").value;
+      const erros = [];
+
+      if (!/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/.test(email)) {
+        erros.push("E-mail inválido");
+      }
+      if (senha.trim() === "") {
+        erros.push("Senha é obrigatória");
+      }
+      if (erros.length > 0) {
+        alert(erros.join("\n"));
+        return;
+      }
+
+      fetch("php/login.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: new URLSearchParams({
+          usu_email: email,
+          usu_senha: senha,
+        }),
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.status === "sucesso") {
+            window.location.href = data.redirect;
+          } else {
+            alert(data.mensagem);
+          }
+        })
+        .catch((error) => {
+          alert("Erro ao fazer login: " + error.message);
+        });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+body {
+    background-color: #cbfceb;
+    height: 100vh;
+    margin: 0;
+    padding: 0 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+  }
+  
+  .form_box {
+    max-width: 400px;
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+  
+  form.login {
+    background-color: rgb(255, 255, 255);
+    padding: 20px;
+    border-radius: 10px;
+  }
+  
+  form.login h1 {
+    margin-bottom: 0.5rem; /* menos espaço abaixo do título */
+    color: rgb(6, 56, 39);
+    font-weight: 700;
+    font-size: 1.8rem; /* um pouco menor */
+  }
+  
+  form.login p {
+    margin-bottom: 1rem; /* menos espaço abaixo do texto */
+    color: rgb(6, 56, 39);
+    font-size: 0.9rem;
+  }
+  
+  form.login label {
+    font-weight: 600;
+    color: rgb(6, 56, 39);
+    display: block;
+    margin-bottom: 0.3rem; /* menos espaço entre label e input */
+    font-size: 1rem;
+  }
+  
+  form.login input.form-control {
+    padding: 8px 12px; /* menos padding vertical */
+    font-size: 14px;   /* fonte menor */
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-bottom: 1rem; /* espaçamento menor */
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  form.login input.btn {
+    background-color: rgb(6, 56, 39);
+    color: white;
+    padding: 10px; /* menos padding */
+    font-size: 14px;
+    border-radius: 5px;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  form.login input.btn:hover {
+    background-color: rgb(4, 44, 30);
+  }
+
+  /* Botão voltar */
+a.btn.voltar {
+  background-color: #004d38;  /* verde escuro combinando */
+  color: #a6f0d9;             /* verde clarinho */
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 600;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+a.btn.voltar:hover {
+  background-color: #00694d; /* verde um pouco mais claro no hover */
+  color: #e0fff9;
+}
+
+.logo-pequena {
+    width: 60px;   /* largura reduzida */
+    height: auto;  /* mantém proporção */
+    display: block;
+  }

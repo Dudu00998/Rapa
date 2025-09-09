@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RAPA - Cadastro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css_imagens/cad_usu.css" />
+  <link rel="icon" type="image/png" href="css_imagens/images/favicon.png" />
+</head>
+<body>
+  <div class="form_box">
+    <form id="cadastroForm" method="post" class="login">
+      <div class="mb-3 text-start d-flex justify-content-between align-items-center">
+        <a href="login.html" class="btn voltar">← Voltar</a>
+        <img src="css_imagens/images/favicon.png" alt="logo" class="logo-pequena" />
+      </div>
+      <h1>Cadastro</h1>
+      <p>Realize o cadastro informando seus dados abaixo.</p>
+
+      <label for="usu_nome">Nome</label>
+      <input type="text" id="usu_nome" name="usu_nome" placeholder="Digite seu nome" class="form-control" required />
+
+      <label for="usu_tel">Telefone</label>
+      <input
+        type="tel"
+        id="usu_tel"
+        name="usu_tel"
+        maxlength="19"
+        placeholder="Digite seu número de telefone"
+        oninput="formatarTelefone(this)"
+        class="form-control"
+        required
+      />
+
+      <label for="usu_email">E-mail</label>
+      <input type="email" id="usu_email" name="usu_email" placeholder="Digite seu e-mail" class="form-control" required />
+
+      <label for="usu_senha">Senha</label>
+      <input type="password" id="usu_senha" name="usu_senha" placeholder="Digite sua senha" class="form-control" required />
+
+      <label for="usu_c_senha">Confirmar Senha</label>
+      <input type="password" id="usu_c_senha" name="usu_c_senha" placeholder="Confirme sua senha" class="form-control" required />
+
+      <input type="submit" class="btn" value="Cadastrar" />
+    </form>
+  </div>
+
+  <script>
+    const telefoneInput = document.getElementById("usu_tel");
+
+    telefoneInput.addEventListener("input", function (event) {
+      const input = event.target;
+      const inputType = event.inputType;
+
+      // Garante que o valor sempre começa com +55 
+      if (!input.value.startsWith("+55 ")) {
+        input.value = "+55 ";
+      }
+
+      // Remove tudo que não for número, exceto o +55 fixo
+      let somenteNumeros = input.value.replace(/\D/g, "");
+
+      // Como +55 tem 3 dígitos "55", removemos os 2 primeiros do começo do número para processar o restante
+      // +55 equivale a "55" nos números, então removemos os dois primeiros dígitos
+      if (somenteNumeros.startsWith("55")) {
+        somenteNumeros = somenteNumeros.slice(2);
+      }
+
+      // Limita a 11 dígitos após o +55
+      somenteNumeros = somenteNumeros.slice(0, 11);
+
+      // Se estiver apagando, deixa o usuário apagar normalmente (menos o +55)
+      if (inputType === "deleteContentBackward") {
+        return;
+      }
+
+      // Formata a string (DDD + número)
+      let formatado = "+55 ";
+
+      if (somenteNumeros.length > 0) {
+        if (somenteNumeros.length < 3) {
+          formatado += `(${somenteNumeros}`;
+        } else if (somenteNumeros.length < 7) {
+          formatado += `(${somenteNumeros.slice(0, 2)}) ${somenteNumeros.slice(2)}`;
+        } else if (somenteNumeros.length <= 10) {
+          formatado += `(${somenteNumeros.slice(0, 2)}) ${somenteNumeros.slice(2, 6)}-${somenteNumeros.slice(6)}`;
+        } else {
+          formatado += `(${somenteNumeros.slice(0, 2)}) ${somenteNumeros.slice(2, 7)}-${somenteNumeros.slice(7)}`;
+        }
+      }
+
+      input.value = formatado;
+    });
+
+    document.getElementById("cadastroForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var formData = new FormData(this);
+
+      fetch("php/cadastro.php", {
+        method: "POST",
+        body: formData,
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.status === "erro") {
+            alert(data.erros.join(", "));
+          } else {
+            alert(data.mensagem);
+            window.location.href = "login.html";
+          }
+        })
+        .catch((error) => console.error("Erro:", error));
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

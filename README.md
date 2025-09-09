@@ -31,7 +31,7 @@ Upload de arquivos: Sistema de upload de imagens
 
 Estrutura de Arquivos
 text
-rapa/
+rapa/ \
 ├── animal_detalhes.php      # Detalhes completos do animal \
 ├── animal_mudanca.php       # Edição de dados do animal \
 ├── buscar_interesses.php    # Consulta de interesses em animais \
